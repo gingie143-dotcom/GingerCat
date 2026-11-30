@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ginger Cat | Рыжий Кот — Khao Lak 3D</title>
+  <meta name="description" content="Ginger Cat in Khao Lak — Russian groceries, homestyle ready meals, fresh bakery, coffee to go, dine-in seating, and local delivery.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FFF3DF' stroke='%234B2C20' stroke-width='6'/><circle cx='50' cy='50' r='22' fill='%23D96B26'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <!-- Full-Viewport Realistic 3D Khao Lak & Ginger Cat World -->
+  <canvas id="khao-lak-3d" aria-hidden="true"></canvas>
+  <div class="sky-atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/brand_seal.jpg" alt="Ginger Cat emblem" class="brand-logo" width="52" height="52">
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="brand_name">Ginger Cat</span>
+          <span class="brand-sub" data-i18n="brand_location">Khao Lak, Thailand</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" data-i18n-aria="nav_aria" aria-label="Main navigation">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#offerings" data-i18n="nav_offerings">Offerings</a>
+        <a href="#menu" data-i18n="nav_menu">Menu</a>
+        <a href="#location" data-i18n="nav_location">3D Map</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" id="btn-scene-peek" class="peek-btn" aria-pressed="false" data-i18n="hero_peek_btn">3D Scene</button>
+        <div class="lang-switch" role="group" data-i18n-aria="lang_switch_aria" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="top">
+      <!-- 1. Hero Section -->
+      <section id="about" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-card glass-surface reveal">
+            <span class="status-pill" data-i18n="hero_badge">Opening Soon in Khao Lak</span>
+            <h1 data-i18n="hero_title">Sunny Bakery, Cafe &amp; Russian Deli by the Andaman Sea</h1>
+            <p class="hero-lead" data-i18n="hero_subtitle">
+              Familiar groceries, warm oven-fresh pastries and bread, homestyle ready meals, and coffee to go — with cozy dine-in seating and local delivery in Khao Lak.
+            </p>
+            <div class="hero-actions">
+              <a href="#location" class="btn btn-primary" data-i18n="hero_cta_map">Explore 3D Map</a>
+              <a href="https://wa.me/66841927578" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="hero_cta_wa">Message on WhatsApp</a>
+            </div>
+            <p class="hero-note" data-i18n="hero_note">
+              Currently finishing renovations and preparing our kitchen. Exact opening date and hours will be announced soon.
+            </p>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-frame tilt-card" data-tilt>
+              <img src="assets/hero_cat.jpg" alt="Ginger Cat baking fresh bread and pastries" width="896" height="1200">
+            </div>
+            <div class="scene-hint-pill">
+              <span class="sun-dot" aria-hidden="true"></span>
+              <span data-i18n="scene_hint">Move cursor &amp; scroll to explore 3D Khao Lak beach &amp; Ginger Cat shop</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Six Confirmed Offerings -->
+      <section id="offerings" class="section">
+        <div class="container">
+          <div class="section-head glass-pill-head reveal">
+            <span class="eyebrow" data-i18n="offerings_eyebrow">What Our Ginger Cat Prepares</span>
+            <h2 data-i18n="offerings_title">Six Ways We Will Welcome You</h2>
+            <p class="section-lead" data-i18n="offerings_lead">
+              Stop by after a sunny walk on the beach, pick up fresh baking and morning coffee, dine inside, or order convenient delivery across Khao Lak.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card glass-surface tilt-card reveal" data-tilt>
+              <div class="card-media">
+                <img src="assets/cat_baker.jpg" alt="Ginger Cat baking fresh pies and buns" loading="lazy">
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card1_tag">Oven Fresh</span>
+                <h3 data-i18n="card1_title">Fresh Bakery</h3>
+                <p data-i18n="card1_desc">Warm pies, sweet buns, and crusty artisan bread baked fresh on site.</p>
+              </div>
+            </article>
+
+            <article class="card glass-surface tilt-card reveal" data-tilt>
+              <div class="card-media">
+                <img src="assets/cat_pelmeni.jpg" alt="Ginger Cat shaping handmade dumplings" loading="lazy">
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card2_tag">Deli &amp; Kitchen</span>
+                <h3 data-i18n="card2_title">Groceries &amp; Ready Meals</h3>
+                <p data-i18n="card2_desc">Familiar Russian groceries, handmade dumplings, and homestyle ready-to-eat meals.</p>
+              </div>
+            </article>
+
+            <article class="card glass-surface tilt-card reveal" data-tilt>
+              <div class="card-media">
+                <img src="assets/cat_barista.jpg" alt="Ginger Cat holding takeaway coffee cup" loading="lazy">
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card3_tag">Morning &amp; Afternoon</span>
+                <h3 data-i18n="card3_title">Coffee to Go</h3>
+                <p data-i18n="card3_desc">Hot and iced coffee prepared to go — easy to pair with warm pastries on your way.</p>
+              </div>
+            </article>
+
+            <article class="card glass-surface tilt-card reveal" data-tilt>
+              <div class="card-media">
+                <img src="assets/cat_welcome.jpg" alt="Ginger Cat waving beside a palm plant" loading="lazy">
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card4_tag">Sit &amp; Relax</span>
+                <h3 data-i18n="card4_title">Cozy Dine-In Seating</h3>
+                <p data-i18n="card4_desc">A calm indoor seating area where you can pause for breakfast, lunch, or tea without rush.</p>
+              </div>
+            </article>
+
+            <article class="card card-compact glass-surface tilt-card reveal" data-tilt>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 17H3V6a1 1 0 0 1 1-1h9v12h-2"/>
+                  <path d="M13 8h4l3 4v5h-2"/>
+                  <circle cx="7.5" cy="17.5" r="2.5"/>
+                  <circle cx="16.5" cy="17.5" r="2.5"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card5_tag">Around Khao Lak</span>
+                <h3 data-i18n="card5_title">Local Delivery</h3>
+                <p data-i18n="card5_desc">Convenient delivery of groceries, baked goods, and ready meals. Delivery areas and schedule will be confirmed at launch.</p>
+              </div>
+            </article>
+
+            <article class="card card-compact glass-surface tilt-card reveal" data-tilt>
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-tag" data-i18n="card6_tag">Our Promise</span>
+                <h3 data-i18n="card6_title">Neighborly Care &amp; Clarity</h3>
+                <p data-i18n="card6_desc">Clear prices, honest ingredients, and warm service for locals, expats, and travelers alike.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Pre-Launch Assortment Preview -->
+      <section id="menu" class="section">
+        <div class="container">
+          <div class="glass-panel glass-surface reveal">
+            <div class="section-head">
+              <span class="eyebrow" data-i18n="menu_eyebrow">Assortment Preview</span>
+              <h2 data-i18n="menu_title">What Will Be on Our Shelves &amp; Menu</h2>
+              <p class="section-lead" data-i18n="menu_lead">
+                Our four main categories are taking shape. Exact products, weights, and prices in Thai Baht (THB) will be published here as soon as our opening stock is finalized.
+              </p>
+            </div>
+
+            <div class="menu-grid">
+              <div class="menu-box">
+                <h3 data-i18n="menu_cat1_title">Russian &amp; Homestyle Groceries</h3>
+                <p data-i18n="menu_cat1_items">Everyday pantry staples, grains, dairy, handmade frozen dumplings, and classic treats.</p>
+              </div>
+              <div class="menu-box">
+                <h3 data-i18n="menu_cat2_title">Ready-to-Eat Meals</h3>
+                <p data-i18n="menu_cat2_items">Comforting homemade breakfasts, soups, mains, and sides ready to enjoy in or take home.</p>
+              </div>
+              <div class="menu-box">
+                <h3 data-i18n="menu_cat3_title">Fresh Bakery</h3>
+                <p data-i18n="menu_cat3_items">Daily baked savory and sweet pies, buns, loaves, and traditional homestyle desserts.</p>
+              </div>
+              <div class="menu-box">
+                <h3 data-i18n="menu_cat4_title">Coffee &amp; Drinks</h3>
+                <p data-i18n="menu_cat4_items">Takeaway and dine-in coffee drinks, teas, and refreshing homemade fruit beverages.</p>
+              </div>
+            </div>
+
+            <div class="notice-banner" role="status">
+              <strong data-i18n="menu_notice_title">Pre-Opening Note:</strong>
+              <span data-i18n="menu_notice_text">We are still completing renovations and stocking the shop. Exact prices and daily availability will appear here as soon as we open.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Interactive 3D Location & Map Section -->
+      <section id="location" class="section">
+        <div class="container">
+          <div class="location-grid glass-panel glass-surface reveal">
+            <div class="location-info">
+              <span class="eyebrow" data-i18n="loc_eyebrow">Location &amp; 3D Directions</span>
+              <h2 data-i18n="loc_title">Find Ginger Cat in Khao Lak</h2>
+
+              <dl class="info-list">
+                <div class="info-row">
+                  <dt data-i18n="loc_address_label">Address</dt>
+                  <dd data-i18n="loc_address_val">Khuek Khak, Takua Pa District, Phang Nga 82220, Thailand</dd>
+                </div>
+                <div class="info-row">
+                  <dt data-i18n="loc_status_label">Status</dt>
+                  <dd data-i18n="loc_status_val">Opening soon — currently finishing renovations &amp; stocking</dd>
+                </div>
+                <div class="info-row">
+                  <dt data-i18n="loc_hours_label">Opening Hours</dt>
+                  <dd data-i18n="loc_hours_val">To be announced before opening</dd>
+                </div>
+                <div class="info-row">
+                  <dt data-i18n="loc_landmark_label">Directions &amp; Pin</dt>
+                  <dd data-i18n="loc_landmark_val">Bang Niang / Khuek Khak area. Exact street entrance pin and parking guide will be updated here.</dd>
+                </div>
+              </dl>
+
+              <div class="hero-actions">
+                <!-- REPLACE WITH EXACT GOOGLE PLACE SHARE URL WHEN CONFIRMED -->
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Khuek+Khak,+Takua+Pa+District,+Phang+Nga+82220,+Thailand"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  data-i18n="loc_btn_maps">Open in Google Maps</a>
+                <a
+                  href="https://wa.me/66841927578"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                  data-i18n="loc_btn_wa">Ask Directions via WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="map-column">
+              <div class="map-header-bar">
+                <div class="map-tabs" role="tablist">
+                  <button type="button" id="tab-3d-map" class="map-tab is-active" role="tab" aria-selected="true" data-i18n="tab_3d_map">3D Interactive Map</button>
+                  <button type="button" id="tab-google-map" class="map-tab" role="tab" aria-selected="false" data-i18n="tab_google_map">Google Maps</button>
+                </div>
+
+                <div class="map-controls">
+                  <button type="button" id="btn-map-orbit" class="map-ctrl-btn" aria-pressed="false" data-i18n="ctrl_orbit">3D Orbit</button>
+                  <button type="button" id="btn-map-tilt" class="map-ctrl-btn" data-i18n="ctrl_tilt">Tilt 3D / Top</button>
+                  <button type="button" id="btn-map-reset" class="map-ctrl-btn" data-i18n="ctrl_reset">Reset</button>
+                </div>
+              </div>
+
+              <div id="panel-3d-map" class="map-frame" role="tabpanel">
+                <div id="map-3d-canvas" data-i18n-aria="map_aria" aria-label="Interactive 3D map of Khuek Khak, Khao Lak"></div>
+                <div id="map-fallback" class="map-fallback" hidden>
+                  <p data-i18n="map_fallback_note">3D map tiles could not load right now — switch to Google Maps above or open directly via the button.</p>
+                </div>
+              </div>
+
+              <div id="panel-google-map" class="map-frame" role="tabpanel" hidden>
+                <iframe
+                  data-i18n-aria="gmap_aria"
+                  aria-label="Google Maps location of Ginger Cat in Khuek Khak, Khao Lak"
+                  src="https://maps.google.com/maps?q=Khuek+Khak,+Takua+Pa+District,+Phang+Nga+82220,+Thailand&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <p class="map-caption" data-i18n="loc_map_note">
+                Area center: Khuek Khak, Takua Pa District, Phang Nga 82220. Exact storefront pin will be updated before opening.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Contact & Social Channels -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head glass-pill-head reveal">
+            <span class="eyebrow" data-i18n="contact_eyebrow">Stay in Touch</span>
+            <h2 data-i18n="contact_title">Contact &amp; Follow Opening Updates</h2>
+            <p class="section-lead" data-i18n="contact_lead">
+              Have a question or product wish list while we prepare to open? Message us directly on WhatsApp.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card contact-card-primary glass-surface reveal">
+              <h3 data-i18n="wa_card_title">WhatsApp Business</h3>
+              <p class="phone-number">+66 84 192 7578</p>
+              <p data-i18n="wa_card_desc">Message us directly for questions, product requests, and upcoming opening updates.</p>
+              <div class="hero-actions">
+                <a href="https://wa.me/66841927578" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="wa_card_btn">Chat on WhatsApp</a>
+                <a href="tel:+66841927578" class="btn btn-secondary" data-i18n="tel_card_btn">Call +66 84 192 7578</a>
+              </div>
+            </div>
+
+            <div class="contact-card glass-surface reveal">
+              <h3 data-i18n="social_card_title">Official Social Channels</h3>
+              <p data-i18n="social_card_desc">Our social pages and Telegram channel are being prepared and will launch with our Ginger Cat pre-opening stories.</p>
+              <ul class="channel-list">
+                <li><span>Instagram</span><span class="soon-badge" data-i18n="badge_soon">Coming Soon</span></li>
+                <li><span>Facebook</span><span class="soon-badge" data-i18n="badge_soon">Coming Soon</span></li>
+                <li><span>TikTok</span><span class="soon-badge" data-i18n="badge_soon">Coming Soon</span></li>
+                <li><span>Telegram</span><span class="soon-badge" data-i18n="badge_soon">Coming Soon</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand" data-i18n="footer_brand">Ginger Cat | Рыжий Кот • Khao Lak, Thailand</p>
+        <p class="footer-sub" data-i18n="footer_sub">Khuek Khak, Takua Pa District, Phang Nga 82220 • WhatsApp: +66 84 192 7578</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Exit Peek Button (Shown only during 3D Peek Mode) -->
+  <button type="button" id="btn-exit-peek" class="exit-peek-btn" hidden data-i18n="hero_peek_exit">Back to Content</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="three-scene.js?v=4"></script>
+  <script src="map-3d.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

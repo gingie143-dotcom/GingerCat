@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gingercat.up.railway.app/sitemap.xml

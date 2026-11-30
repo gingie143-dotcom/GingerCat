@@ -1,6 +1,14 @@
 const TRANSLATIONS = {
   en: {
-    page_title: "Ginger Cat | Рыжий Кот — Khao Lak 3D",
+    page_title: "Ginger Cat Khao Lak — Bakery, Cafe & Russian Deli | Рыжий Кот",
+    meta_description: "Ginger Cat (Рыжий Кот) in Khuek Khak, Khao Lak — fresh bakery, Russian groceries, homestyle ready meals, coffee to go, cozy dine-in & delivery. Opening soon.",
+    skip_to_content: "Skip to main content",
+    alt_logo: "Ginger Cat emblem",
+    alt_hero: "Ginger Cat baking fresh bread and pastries",
+    alt_card1: "Ginger Cat baking fresh pies and buns",
+    alt_card2: "Ginger Cat shaping handmade dumplings",
+    alt_card3: "Ginger Cat holding takeaway coffee cup",
+    alt_card4: "Ginger Cat waving beside a palm plant",
     brand_name: "Ginger Cat",
     brand_location: "Khao Lak, Thailand",
     nav_aria: "Main navigation",
@@ -9,6 +17,7 @@ const TRANSLATIONS = {
     nav_offerings: "Offerings",
     nav_menu: "Menu",
     nav_location: "3D Map",
+    nav_faq: "FAQ",
     nav_contact: "Contact",
 
     hero_badge: "Opening Soon in Khao Lak",
@@ -86,6 +95,16 @@ const TRANSLATIONS = {
     map_fallback_note: "3D map tiles could not load right now — switch to Google Maps above or open directly via the button.",
 
     contact_eyebrow: "Stay in Touch",
+    faq_eyebrow: "Frequently Asked Questions",
+    faq_title: "Everything to Know Before Opening",
+    faq_q1: "Where is Ginger Cat located in Khao Lak?",
+    faq_a1: "Ginger Cat is located in the Khuek Khak / Bang Niang area of Khao Lak (Takua Pa District, Phang Nga 82220, Thailand). The exact street entrance pin and parking guide will be published here before opening.",
+    faq_q2: "What food and groceries will be available?",
+    faq_a2: "We are preparing four main categories: familiar Russian and homestyle groceries, comforting ready-to-eat homemade meals, warm oven-fresh bakery items, and coffee and refreshing drinks to go or dine in.",
+    faq_q3: "Will you offer dine-in seating and local delivery?",
+    faq_a3: "Yes. Guests will be able to relax in our calm indoor seating area or order delivery across Khao Lak. Delivery areas and schedule will be confirmed at launch.",
+    faq_q4: "When does Ginger Cat open and how can I contact you?",
+    faq_a4: "We are currently finishing renovations and stocking the shop. Exact opening date, hours, and THB prices will be announced soon — feel free to message us anytime on WhatsApp at +66 84 192 7578.",
     contact_title: "Contact & Follow Opening Updates",
     contact_lead: "Have a question or product wish list while we prepare to open? Message us directly on WhatsApp.",
     wa_card_title: "WhatsApp Business",
@@ -101,7 +120,15 @@ const TRANSLATIONS = {
   },
 
   ru: {
-    page_title: "Рыжий Кот | Ginger Cat — Кхао Лак 3D",
+    page_title: "Рыжий Кот (Ginger Cat) Кхао Лак — Пекарня, кафе и гастроном",
+    meta_description: "Рыжий Кот (Ginger Cat) в районе Khuek Khak, Кхао Лак — свежая выпечка, русские продукты, домашняя готовая еда, кофе с собой, посадка в зале и доставка. Скоро открытие.",
+    skip_to_content: "Перейти к основному содержанию",
+    alt_logo: "Эмблема Рыжий Кот / Ginger Cat",
+    alt_hero: "Рыжий Кот достаёт свежий хлеб и выпечку из печи",
+    alt_card1: "Рыжий Кот печёт свежие пироги и булочки",
+    alt_card2: "Рыжий Кот лепит домашние пельмени",
+    alt_card3: "Рыжий Кот держит стаканчик кофе с собой",
+    alt_card4: "Рыжий Кот приветствует гостей рядом с пальмой",
     brand_name: "Рыжий Кот",
     brand_location: "Кхао Лак, Таиланд",
     nav_aria: "Основная навигация",
@@ -110,6 +137,7 @@ const TRANSLATIONS = {
     nav_offerings: "Услуги",
     nav_menu: "Меню",
     nav_location: "3D-карта",
+    nav_faq: "Вопросы",
     nav_contact: "Контакты",
 
     hero_badge: "Скоро открытие в Кхао Лаке",
@@ -187,6 +215,16 @@ const TRANSLATIONS = {
     map_fallback_note: "Тайлы 3D-карты сейчас недоступны — переключитесь на вкладку «Google Карты» выше или откройте маршрут по кнопке.",
 
     contact_eyebrow: "Связь с нами",
+    faq_eyebrow: "Частые вопросы",
+    faq_title: "Что важно знать перед открытием",
+    faq_q1: "Где находится «Рыжий Кот» в Кхао Лаке?",
+    faq_a1: "Наш гастроном-кафе расположен в районе Khuek Khak / Банг Нианг в Кхао Лаке (Takua Pa District, Phang Nga 82220, Thailand). Точную отметку входа и схему парковки мы опубликуем здесь ближе к открытию.",
+    faq_q2: "Какие продукты и блюда будут в меню?",
+    faq_a2: "Мы готовим четыре основных направления: привычные русские и домашние продукты, сытную готовую домашнюю еду, тёплую свежую выпечку из печи, а также кофе и освежающие напитки с собой или в зале.",
+    faq_q3: "Будут ли посадка в зале и доставка по Кхао Лаку?",
+    faq_a3: "Да. Вы сможете спокойно позавтракать или пообедать в нашем уютном зале или заказать доставку по Кхао Лаку. Точные зоны и график доставки подтвердим к запуску.",
+    faq_q4: "Когда открытие и как с вами связаться?",
+    faq_a4: "Сейчас мы завершаем ремонт и наполняем полки магазина. Точную дату открытия, часы работы и цены в батах объявим совсем скоро — по любым вопросам пишите в WhatsApp: +66 84 192 7578.",
     contact_title: "Контакты и новости открытия",
     contact_lead: "Есть вопрос или пожелание по продуктам и блюдам к открытию? Напишите нам напрямую в WhatsApp.",
     wa_card_title: "WhatsApp Business",
@@ -202,11 +240,16 @@ const TRANSLATIONS = {
   }
 };
 
-function applyLanguage(lang) {
+function applyLanguage(lang, syncUrl) {
   const safeLang = lang === "ru" ? "ru" : "en";
   const dict = TRANSLATIONS[safeLang];
   document.documentElement.lang = safeLang;
   document.title = dict.page_title;
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && dict.meta_description) {
+    metaDesc.setAttribute("content", dict.meta_description);
+  }
 
   document.querySelectorAll("[data-i18n]").forEach(function (el) {
     const key = el.getAttribute("data-i18n");
@@ -219,6 +262,13 @@ function applyLanguage(lang) {
     const key = el.getAttribute("data-i18n-aria");
     if (Object.prototype.hasOwnProperty.call(dict, key)) {
       el.setAttribute("aria-label", dict[key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+    const key = el.getAttribute("data-i18n-alt");
+    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+      el.setAttribute("alt", dict[key]);
     }
   });
 
@@ -236,6 +286,20 @@ function applyLanguage(lang) {
     localStorage.setItem("ginger_cat_lang", safeLang);
   } catch (e) {
     // Ignore storage issues under local contexts
+  }
+
+  if (syncUrl && typeof window.history !== "undefined" && typeof window.history.replaceState === "function") {
+    try {
+      const url = new URL(window.location.href);
+      if (safeLang === "ru") {
+        url.searchParams.set("lang", "ru");
+      } else {
+        url.searchParams.delete("lang");
+      }
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      // Ignore URL rewrite issues
+    }
   }
 }
 
@@ -311,22 +375,36 @@ function initScenePeekMode() {
 
 document.addEventListener("DOMContentLoaded", function () {
   let initialLang = "en";
+  let fromQuery = false;
   try {
-    const saved = localStorage.getItem("ginger_cat_lang");
-    if (saved === "ru" || saved === "en") {
-      initialLang = saved;
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = params.get("lang");
+    if (urlLang === "ru" || urlLang === "en") {
+      initialLang = urlLang;
+      fromQuery = true;
     }
   } catch (e) {
-    // Default to EN per GOV-006
+    // Ignore URL query parsing errors
   }
 
-  applyLanguage(initialLang);
+  if (!fromQuery) {
+    try {
+      const saved = localStorage.getItem("ginger_cat_lang");
+      if (saved === "ru" || saved === "en") {
+        initialLang = saved;
+      }
+    } catch (e) {
+      // Default to EN per GOV-006
+    }
+  }
+
+  applyLanguage(initialLang, false);
 
   document.querySelectorAll(".lang-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const next = btn.getAttribute("data-lang");
       if (next) {
-        applyLanguage(next);
+        applyLanguage(next, true);
       }
     });
   });

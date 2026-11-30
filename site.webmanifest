@@ -1,0 +1,16 @@
+{
+  "name": "Ginger Cat | Рыжий Кот — Khao Lak",
+  "short_name": "Ginger Cat",
+  "description": "Sunny bakery, cafe, Russian deli, homestyle ready meals, and coffee to go in Khuek Khak, Khao Lak.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF3DF",
+  "theme_color": "#FFF3DF",
+  "icons": [
+    {
+      "src": "assets/brand_seal.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}

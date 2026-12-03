@@ -774,7 +774,23 @@ body.is-peeking .page-shell {
   font-size: 1.48rem;
   font-weight: 700;
   color: var(--accent-brick);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.contact-email {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.contact-email a {
+  color: var(--accent-ginger);
+  text-decoration: none;
+}
+
+.contact-email a:hover {
+  color: var(--ink-espresso);
+  text-decoration: underline;
 }
 
 .contact-card p {
@@ -808,6 +824,18 @@ body.is-peeking .page-shell {
   border: 1px solid var(--border-warm);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
+}
+
+.channel-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-ginger);
+  text-decoration: none;
+}
+
+.channel-link:hover {
+  color: var(--ink-espresso);
+  text-decoration: underline;
 }
 
 /* Footer */

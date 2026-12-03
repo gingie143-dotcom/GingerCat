@@ -104,19 +104,20 @@ const TRANSLATIONS = {
     faq_q3: "Will you offer dine-in seating and local delivery?",
     faq_a3: "Yes. Guests will be able to relax in our calm indoor seating area or order delivery across Khao Lak. Delivery areas and schedule will be confirmed at launch.",
     faq_q4: "When does Ginger Cat open and how can I contact you?",
-    faq_a4: "We are currently finishing renovations and stocking the shop. Exact opening date, hours, and THB prices will be announced soon — feel free to message us anytime on WhatsApp at +66 84 192 7578.",
+    faq_a4: "We are currently finishing renovations and stocking the shop. Exact opening date, hours, and THB prices will be announced soon — feel free to message us anytime on WhatsApp at +66 84 192 7578 or email housegingercat@gmail.com.",
     contact_title: "Contact & Follow Opening Updates",
-    contact_lead: "Have a question or product wish list while we prepare to open? Message us directly on WhatsApp.",
+    contact_lead: "Have a question or product wish list while we prepare to open? Message us directly on WhatsApp or by email.",
     wa_card_title: "WhatsApp Business",
     wa_card_desc: "Message us directly for questions, product requests, and upcoming opening updates.",
     wa_card_btn: "Chat on WhatsApp",
     tel_card_btn: "Call +66 84 192 7578",
+    email_card_btn: "Email Us",
     social_card_title: "Official Social Channels",
     social_card_desc: "Our social pages and Telegram channel are being prepared and will launch with our Ginger Cat pre-opening stories.",
     badge_soon: "Coming Soon",
 
     footer_brand: "Ginger Cat | Рыжий Кот • Khao Lak, Thailand",
-    footer_sub: "Khuek Khak, Takua Pa District, Phang Nga 82220 • WhatsApp: +66 84 192 7578"
+    footer_sub: "Khuek Khak, Takua Pa District, Phang Nga 82220 • WhatsApp: +66 84 192 7578 • housegingercat@gmail.com"
   },
 
   ru: {
@@ -224,19 +225,20 @@ const TRANSLATIONS = {
     faq_q3: "Будут ли посадка в зале и доставка по Кхао Лаку?",
     faq_a3: "Да. Вы сможете спокойно позавтракать или пообедать в нашем уютном зале или заказать доставку по Кхао Лаку. Точные зоны и график доставки подтвердим к запуску.",
     faq_q4: "Когда открытие и как с вами связаться?",
-    faq_a4: "Сейчас мы завершаем ремонт и наполняем полки магазина. Точную дату открытия, часы работы и цены в батах объявим совсем скоро — по любым вопросам пишите в WhatsApp: +66 84 192 7578.",
+    faq_a4: "Сейчас мы завершаем ремонт и наполняем полки магазина. Точную дату открытия, часы работы и цены в батах объявим совсем скоро — по любым вопросам пишите в WhatsApp: +66 84 192 7578 или на почту housegingercat@gmail.com.",
     contact_title: "Контакты и новости открытия",
-    contact_lead: "Есть вопрос или пожелание по продуктам и блюдам к открытию? Напишите нам напрямую в WhatsApp.",
+    contact_lead: "Есть вопрос или пожелание по продуктам и блюдам к открытию? Напишите нам напрямую в WhatsApp или на электронную почту.",
     wa_card_title: "WhatsApp Business",
     wa_card_desc: "Пишите напрямую по любым вопросам, пожеланиям по ассортименту и новостям запуска.",
     wa_card_btn: "Написать в WhatsApp",
     tel_card_btn: "Позвонить +66 84 192 7578",
+    email_card_btn: "Написать на почту",
     social_card_title: "Официальные соцсети",
     social_card_desc: "Страницы в соцсетях и Telegram-канал готовятся к запуску и скоро начнут знакомить вас с историей Рыжего Кота.",
     badge_soon: "Скоро",
 
     footer_brand: "Рыжий Кот | Ginger Cat • Кхао Лак, Таиланд",
-    footer_sub: "Khuek Khak, Takua Pa District, Phang Nga 82220 • WhatsApp: +66 84 192 7578"
+    footer_sub: "Khuek Khak, Takua Pa District, Phang Nga 82220 • WhatsApp: +66 84 192 7578 • housegingercat@gmail.com"
   }
 };
 

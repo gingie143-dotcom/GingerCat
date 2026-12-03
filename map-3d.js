@@ -6,36 +6,7 @@
   const DEFAULT_PITCH = 48;
   const DEFAULT_BEARING = -22;
 
-  const CARTO_VOYAGER_STYLE = {
-    version: 8,
-    sources: {
-      "carto-voyager": {
-        type: "raster",
-        tiles: [
-          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-          "https://d.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
-        ],
-        tileSize: 256,
-        maxzoom: 19,
-        attribution: "© OpenStreetMap contributors © CARTO"
-      }
-    },
-    layers: [
-      {
-        id: "carto-voyager-layer",
-        type: "raster",
-        source: "carto-voyager",
-        paint: {
-          "raster-saturation": 0.08,
-          "raster-contrast": 0.04
-        }
-      }
-    ]
-  };
-
-  const OSM_FALLBACK_STYLE = {
+  const OSM_PRIMARY_STYLE = {
     version: 8,
     sources: {
       "osm-standard": {
@@ -50,7 +21,31 @@
       {
         id: "osm-standard-layer",
         type: "raster",
-        source: "osm-standard"
+        source: "osm-standard",
+        paint: {
+          "raster-saturation": -0.08,
+          "raster-brightness-max": 0.98
+        }
+      }
+    ]
+  };
+
+  const ESRI_FALLBACK_STYLE = {
+    version: 8,
+    sources: {
+      "esri-street": {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "Tiles © Esri"
+      }
+    },
+    layers: [
+      {
+        id: "esri-street-layer",
+        type: "raster",
+        source: "esri-street"
       }
     ]
   };
@@ -60,7 +55,7 @@
   let isOrbiting = false;
   let orbitFrame = null;
   let currentLang = "en";
-  let usedOsmFallback = false;
+  let usedEsriFallback = false;
 
   const POPUP_COPY = {
     en: {
@@ -170,7 +165,7 @@
     try {
       mapInstance = new window.maplibregl.Map({
         container: "map-3d-canvas",
-        style: CARTO_VOYAGER_STYLE,
+        style: OSM_PRIMARY_STYLE,
         center: CENTER,
         zoom: DEFAULT_ZOOM,
         pitch: DEFAULT_PITCH,
@@ -206,10 +201,10 @@
       });
 
       mapInstance.on("error", function () {
-        if (!usedOsmFallback && mapInstance) {
-          usedOsmFallback = true;
+        if (!usedEsriFallback && mapInstance) {
+          usedEsriFallback = true;
           try {
-            mapInstance.setStyle(OSM_FALLBACK_STYLE);
+            mapInstance.setStyle(ESRI_FALLBACK_STYLE);
             return;
           } catch (fallbackErr) {
             // Fall through to showing fallback banner

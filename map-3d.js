@@ -2,15 +2,65 @@
   "use strict";
 
   const CENTER = [98.2516, 8.6667]; // Khuek Khak / Bang Niang area, Khao Lak, Phang Nga 82220
-  const DEFAULT_ZOOM = 15.2;
-  const DEFAULT_PITCH = 58;
+  const DEFAULT_ZOOM = 14.2;
+  const DEFAULT_PITCH = 48;
   const DEFAULT_BEARING = -22;
+
+  const CARTO_VOYAGER_STYLE = {
+    version: 8,
+    sources: {
+      "carto-voyager": {
+        type: "raster",
+        tiles: [
+          "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+          "https://d.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
+        ],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "© OpenStreetMap contributors © CARTO"
+      }
+    },
+    layers: [
+      {
+        id: "carto-voyager-layer",
+        type: "raster",
+        source: "carto-voyager",
+        paint: {
+          "raster-saturation": 0.08,
+          "raster-contrast": 0.04
+        }
+      }
+    ]
+  };
+
+  const OSM_FALLBACK_STYLE = {
+    version: 8,
+    sources: {
+      "osm-standard": {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution: "© OpenStreetMap contributors"
+      }
+    },
+    layers: [
+      {
+        id: "osm-standard-layer",
+        type: "raster",
+        source: "osm-standard"
+      }
+    ]
+  };
 
   let mapInstance = null;
   let popupInstance = null;
   let isOrbiting = false;
   let orbitFrame = null;
   let currentLang = "en";
+  let usedOsmFallback = false;
 
   const POPUP_COPY = {
     en: {
@@ -120,7 +170,7 @@
     try {
       mapInstance = new window.maplibregl.Map({
         container: "map-3d-canvas",
-        style: "https://tiles.openfreemap.org/styles/liberty",
+        style: CARTO_VOYAGER_STYLE,
         center: CENTER,
         zoom: DEFAULT_ZOOM,
         pitch: DEFAULT_PITCH,
@@ -153,40 +203,18 @@
         if (fallback) {
           fallback.hidden = true;
         }
-        try {
-          const style = mapInstance.getStyle();
-          const layers = (style && style.layers) || [];
-          const hasExtrusion = layers.some(function (l) {
-            return l.type === "fill-extrusion";
-          });
-          const sources = (style && style.sources) || {};
-          const sourceKeys = Object.keys(sources);
-          if (!hasExtrusion && sourceKeys.length > 0) {
-            const vectorSource = sourceKeys.find(function (k) {
-              return sources[k] && sources[k].type === "vector";
-            });
-            if (vectorSource) {
-              mapInstance.addLayer({
-                id: "gc-3d-buildings",
-                source: vectorSource,
-                "source-layer": "building",
-                type: "fill-extrusion",
-                minzoom: 13.5,
-                paint: {
-                  "fill-extrusion-color": "#F3D9B1",
-                  "fill-extrusion-height": ["coalesce", ["get", "render_height"], 10],
-                  "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-                  "fill-extrusion-opacity": 0.85
-                }
-              });
-            }
-          }
-        } catch (err) {
-          // Style layers already include buildings or optional extrusion skipped cleanly
-        }
       });
 
       mapInstance.on("error", function () {
+        if (!usedOsmFallback && mapInstance) {
+          usedOsmFallback = true;
+          try {
+            mapInstance.setStyle(OSM_FALLBACK_STYLE);
+            return;
+          } catch (fallbackErr) {
+            // Fall through to showing fallback banner
+          }
+        }
         if (fallback && !mapInstance.loaded()) {
           fallback.hidden = false;
         }

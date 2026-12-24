@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -304,31 +304,15 @@
         <div class="container">
           <div class="glass-panel glass-surface reveal">
             <div class="section-head">
-              <span class="eyebrow" data-i18n="menu_eyebrow">Assortment Preview</span>
-              <h2 data-i18n="menu_title">What Will Be on Our Shelves &amp; Menu</h2>
+              <span class="eyebrow" data-i18n="menu_eyebrow">Full Assortment</span>
+              <h2 data-i18n="menu_title">Homestyle Kitchen, Bakery, Deli &amp; Coffee</h2>
               <p class="section-lead" data-i18n="menu_lead">
-                Our four main categories are taking shape. Exact products, weights, and prices in Thai Baht (THB) will be published here as soon as our opening stock is finalized.
+                Browse our six confirmed sections — from classic salads, soups, and hot mains to savory pies, desserts, handmade frozen pelmeni, chilled favorites, coffee, and cold drinks. Exact prices in Thai Baht (THB) will be published at launch.
               </p>
             </div>
 
-            <div class="menu-grid">
-              <div class="menu-box">
-                <h3 data-i18n="menu_cat1_title">Russian &amp; Homestyle Groceries</h3>
-                <p data-i18n="menu_cat1_items">Everyday pantry staples, grains, dairy, handmade frozen dumplings, and classic treats.</p>
-              </div>
-              <div class="menu-box">
-                <h3 data-i18n="menu_cat2_title">Ready-to-Eat Meals</h3>
-                <p data-i18n="menu_cat2_items">Comforting homemade breakfasts, soups, mains, and sides ready to enjoy in or take home.</p>
-              </div>
-              <div class="menu-box">
-                <h3 data-i18n="menu_cat3_title">Fresh Bakery</h3>
-                <p data-i18n="menu_cat3_items">Daily baked savory and sweet pies, buns, loaves, and traditional homestyle desserts.</p>
-              </div>
-              <div class="menu-box">
-                <h3 data-i18n="menu_cat4_title">Coffee &amp; Drinks</h3>
-                <p data-i18n="menu_cat4_items">Takeaway and dine-in coffee drinks, teas, and refreshing homemade fruit beverages.</p>
-              </div>
-            </div>
+            <div id="menu-tabs" class="menu-tabs" role="tablist" data-i18n-aria="menu_tabs_aria" aria-label="Menu categories"></div>
+            <div id="menu-panel" class="menu-panel" role="tabpanel" aria-live="polite"></div>
 
             <div class="notice-banner" role="status">
               <strong data-i18n="menu_notice_title">Pre-Opening Note:</strong>
@@ -511,6 +495,6 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
   <script src="three-scene.js?v=4" defer></script>
   <script src="map-3d.js?v=5" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>

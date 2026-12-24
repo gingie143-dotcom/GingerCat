@@ -58,9 +58,10 @@ const TRANSLATIONS = {
     card6_title: "Neighborly Care & Clarity",
     card6_desc: "Clear prices, honest ingredients, and warm service for locals, expats, and travelers alike.",
 
-    menu_eyebrow: "Assortment Preview",
-    menu_title: "What Will Be on Our Shelves & Menu",
-    menu_lead: "Our four main categories are taking shape. Exact products, weights, and prices in Thai Baht (THB) will be published here as soon as our opening stock is finalized.",
+    menu_eyebrow: "Full Assortment",
+    menu_title: "Homestyle Kitchen, Bakery, Deli & Coffee",
+    menu_lead: "Browse our six confirmed sections — from classic salads, soups, and hot mains to savory pies, desserts, handmade frozen pelmeni, chilled favorites, coffee, and cold drinks. Exact prices in Thai Baht (THB) will be published at launch.",
+    menu_tabs_aria: "Menu categories",
     menu_cat1_title: "Russian & Homestyle Groceries",
     menu_cat1_items: "Everyday pantry staples, grains, dairy, handmade frozen dumplings, and classic treats.",
     menu_cat2_title: "Ready-to-Eat Meals",
@@ -179,9 +180,10 @@ const TRANSLATIONS = {
     card6_title: "По-соседски и честно",
     card6_desc: "Понятные цены, честный состав и тёплый приём для местных жителей, экспатов и туристов.",
 
-    menu_eyebrow: "Будущий ассортимент",
-    menu_title: "Что появится на полках и в меню",
-    menu_lead: "Четыре главных направления нашего гастронома и пекарни. Полный список позиций, вес и точные цены в батах (THB) появятся здесь сразу после утверждения выкладки.",
+    menu_eyebrow: "Полный ассортимент",
+    menu_title: "Домашняя кухня, выпечка, гастроном и кофе",
+    menu_lead: "Удобная навигация по шести разделам: салаты и супы, горячие блюда и гарниры, пирожки и десерты, заморозка ручной лепки, охлаждённая продукция, а также кофейная карта и напитки. Точные цены в батах (THB) опубликуем к открытию.",
+    menu_tabs_aria: "Категории меню",
     menu_cat1_title: "Русские и домашние продукты",
     menu_cat1_items: "Бакалея, крупы, молочные продукты, замороженные полуфабрикаты ручной лепки и любимые сладости.",
     menu_cat2_title: "Готовая домашняя еда",
@@ -242,6 +244,297 @@ const TRANSLATIONS = {
   }
 };
 
+const MENU_CATALOG = [
+  {
+    id: "salads_soups",
+    label: { en: "Salads & Soups", ru: "Салаты и супы" },
+    count: "12",
+    groups: [
+      {
+        title: { en: "Salads", ru: "Салаты" },
+        badge: { en: "8 salads", ru: "8 салатов" },
+        items: [
+          { en: "Olivier Salad with Sausage", ru: "Оливье с колбасой" },
+          { en: "Mimosa Salad with Pink Salmon", ru: "Мимоза с горбушей" },
+          { en: "Crab Stick Salad", ru: "Крабовый салат" },
+          { en: "Dressed Herring (Shuba)", ru: "Селёдка под шубой" },
+          { en: "Vinegret Salad", ru: "Винегрет" },
+          { en: "Greek Salad", ru: "Греческий салат" },
+          { en: "Chicken Caesar Salad", ru: "Цезарь с курицей" },
+          { en: "Beetroot with Garlic, Prunes & Walnuts", ru: "Свёкла с чесноком, черносливом и грецкими орехами" }
+        ]
+      },
+      {
+        title: { en: "Soups", ru: "Супы" },
+        badge: { en: "4 soups", ru: "4 супа" },
+        items: [
+          { en: "Beef Borscht", ru: "Борщ с говядиной" },
+          { en: "Chicken Noodle Soup", ru: "Куриный суп с лапшой" },
+          { en: "Ukha (Fish Soup)", ru: "Уха" },
+          { en: "Cream of Mushroom Soup with Croutons & Pumpkin Seeds", ru: "Грибной крем-суп с гренками и тыквенными семечками" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mains_sides",
+    label: { en: "Mains & Sides", ru: "Горячее и гарниры" },
+    count: "10",
+    groups: [
+      {
+        title: { en: "Hot Mains", ru: "Горячие блюда" },
+        badge: { en: "6 mains", ru: "6 блюд" },
+        items: [
+          { en: "Chicken Cutlets", ru: "Куриные котлеты" },
+          { en: "Beef Cutlets", ru: "Говяжьи котлеты" },
+          { en: "Chicken in Creamy Sauce", ru: "Курица в сливочном соусе" },
+          { en: "Beef Goulash", ru: "Гуляш из говядины" },
+          { en: "Meatballs in Tomato Sauce", ru: "Тефтели в томатном соусе" },
+          { en: "Navy-Style Pasta with Braised Beef", ru: "Макароны по-флотски с тушёнкой" }
+        ]
+      },
+      {
+        title: { en: "Sides", ru: "Гарниры" },
+        badge: { en: "4 sides", ru: "4 гарнира" },
+        items: [
+          { en: "Mashed Potatoes", ru: "Картофельное пюре" },
+          { en: "Buckwheat", ru: "Гречка" },
+          { en: "Pasta with Cheese", ru: "Макароны с сыром" },
+          { en: "Potato Wedges", ru: "Картофельные дольки" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "pies_desserts",
+    label: { en: "Pies & Desserts", ru: "Пирожки и десерты" },
+    count: "11",
+    groups: [
+      {
+        title: { en: "Savory Pies", ru: "Пирожки" },
+        badge: { en: "4 varieties", ru: "4 вида" },
+        items: [
+          { en: "Beef & Onion", ru: "С говядиной и луком" },
+          { en: "Lamb & Onion", ru: "С бараниной и луком" },
+          { en: "Potato & Fried Onion", ru: "С картофелем и жареным луком" },
+          { en: "Egg & Spring Onion", ru: "С яйцом и зелёным луком" }
+        ]
+      },
+      {
+        title: { en: "Desserts", ru: "Десерты" },
+        badge: { en: "7 desserts", ru: "7 десертов" },
+        items: [
+          { en: "Honey Cake (Medovik)", ru: "Медовик" },
+          { en: "Napoleon Cake", ru: "Наполеон" },
+          { en: "Apple Charlotte", ru: "Шарлотка с яблоками" },
+          { en: "Oreshki Cookies with Dulce de Leche", ru: "Орешки с варёной сгущёнкой" },
+          { en: "Berry Cheesecake", ru: "Чизкейк с ягодами" },
+          { en: "Panna Cotta with Berry Sauce", ru: "Панна-котта с ягодным соусом" },
+          { en: "Tiramisu", ru: "Тирамису" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "frozen",
+    label: { en: "Frozen", ru: "Заморозка" },
+    count: "5",
+    groups: [
+      {
+        title: { en: "Pelmeni (Dumplings)", ru: "Пельмени" },
+        badge: { en: "3 kinds • 6 SKU", ru: "3 вида • 6 SKU" },
+        items: [
+          { en: "Chicken Pelmeni", ru: "Пельмени с курицей", weight: { en: "500 / 1000 g", ru: "500 / 1000 г" } },
+          { en: "Beef & Pork Pelmeni", ru: "Пельмени с говядиной и свининой", weight: { en: "500 / 1000 g", ru: "500 / 1000 г" } },
+          { en: "Lamb Pelmeni", ru: "Пельмени с бараниной", weight: { en: "500 / 1000 g", ru: "500 / 1000 г" } }
+        ]
+      },
+      {
+        title: { en: "Vareniki", ru: "Вареники" },
+        badge: { en: "2 kinds • 4 SKU", ru: "2 вида • 4 SKU" },
+        items: [
+          { en: "Potato Vareniki", ru: "Вареники с картофелем", weight: { en: "500 / 1000 g", ru: "500 / 1000 г" } },
+          { en: "Farmer's Cheese (Tvorog) Vareniki", ru: "Вареники с творогом", weight: { en: "500 / 1000 g", ru: "500 / 1000 г" } }
+        ]
+      }
+    ]
+  },
+  {
+    id: "chilled",
+    label: { en: "Chilled", ru: "Охлаждённые" },
+    count: "7",
+    groups: [
+      {
+        title: { en: "Chilled & Deli Products", ru: "Охлаждённая продукция" },
+        badge: { en: "7 items", ru: "7 позиций" },
+        items: [
+          { en: "Farmer's Cheese (Tvorog)", ru: "Творог" },
+          { en: "Syrniki (Cheese Pancakes)", ru: "Сырники" },
+          { en: "Sauerkraut", ru: "Квашеная капуста" },
+          { en: "Lecho", ru: "Лечо" },
+          { en: "Homemade Mayonnaise", ru: "Домашний майонез" },
+          { en: "Kefir", ru: "Кефир" },
+          { en: "Sour Cream", ru: "Сметана" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "drinks",
+    label: { en: "Coffee & Drinks", ru: "Кофе и напитки" },
+    count: "20",
+    groups: [
+      {
+        title: { en: "Hot Coffee", ru: "Горячий кофе" },
+        badge: { en: "6 drinks", ru: "6 позиций" },
+        items: [
+          { en: "Espresso", ru: "Espresso", desc: { en: "espresso", ru: "эспрессо" } },
+          { en: "Americano", ru: "Americano", desc: { en: "espresso + hot water", ru: "эспрессо + горячая вода" } },
+          { en: "Cappuccino", ru: "Cappuccino", desc: { en: "espresso + milk foam", ru: "эспрессо + молочная пена" } },
+          { en: "Latte", ru: "Latte", desc: { en: "espresso + more milk, silky foam", ru: "эспрессо + больше молока, нежная пенка" } },
+          { en: "Flat White", ru: "Flat White", desc: { en: "double espresso + microfoam", ru: "двойной эспрессо + микропена" } },
+          { en: "Mocha", ru: "Mocha", desc: { en: "espresso + chocolate + milk", ru: "эспрессо + шоколад + молоко" } }
+        ]
+      },
+      {
+        title: { en: "Iced Coffee", ru: "Холодный кофе" },
+        badge: { en: "5 drinks", ru: "5 позиций" },
+        items: [
+          { en: "Iced Americano", ru: "Iced Americano", desc: { en: "espresso + water + ice", ru: "эспрессо + вода + лёд" } },
+          { en: "Iced Latte", ru: "Iced Latte", desc: { en: "espresso + milk + ice", ru: "эспрессо + молоко + лёд" } },
+          { en: "Iced Cappuccino", ru: "Iced Cappuccino", desc: { en: "espresso + milk + ice + cold foam", ru: "эспрессо + молоко + лёд + холодная пенка" } },
+          { en: "Iced Mocha", ru: "Iced Mocha", desc: { en: "espresso + chocolate + milk + ice", ru: "эспрессо + шоколад + молоко + лёд" } },
+          { en: "Espresso Tonic", ru: "Espresso Tonic", desc: { en: "espresso + tonic + ice", ru: "эспрессо + тоник + лёд" } }
+        ]
+      },
+      {
+        title: { en: "Soft Drinks", ru: "Безалкогольные напитки" },
+        badge: { en: "9 drinks", ru: "9 позиций" },
+        items: [
+          { en: "Coconut Water", ru: "Кокосовая вода" },
+          { en: "Kvass", ru: "Квас" },
+          { en: "Kombucha", ru: "Комбуча" },
+          { en: "Berry Mors", ru: "Ягодный морс" },
+          { en: "Still Water", ru: "Вода — негазированная" },
+          { en: "Sparkling Water", ru: "Вода — газированная" },
+          { en: "Soda Water", ru: "Содовая" },
+          { en: "Coca-Cola", ru: "Coca-Cola" },
+          { en: "Schweppes", ru: "Schweppes" }
+        ]
+      }
+    ]
+  }
+];
+
+let activeMenuTabId = MENU_CATALOG[0].id;
+
+function renderMenuTabs(lang) {
+  const container = document.getElementById("menu-tabs");
+  if (!container) return;
+  const safeLang = lang === "ru" ? "ru" : "en";
+  container.innerHTML = "";
+
+  MENU_CATALOG.forEach(function (tab) {
+    const btn = document.createElement("button");
+    const isActive = tab.id === activeMenuTabId;
+    btn.type = "button";
+    btn.className = "menu-tab-btn" + (isActive ? " is-active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("id", "menu-tab-" + tab.id);
+    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    btn.setAttribute("aria-controls", "menu-panel");
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = tab.label[safeLang];
+
+    const countSpan = document.createElement("span");
+    countSpan.className = "menu-tab-count";
+    countSpan.textContent = tab.count;
+
+    btn.appendChild(labelSpan);
+    btn.appendChild(countSpan);
+
+    btn.addEventListener("click", function () {
+      activeMenuTabId = tab.id;
+      renderMenuTabs(document.documentElement.lang === "ru" ? "ru" : "en");
+      renderMenuPanel(document.documentElement.lang === "ru" ? "ru" : "en");
+    });
+
+    container.appendChild(btn);
+  });
+}
+
+function renderMenuPanel(lang) {
+  const panel = document.getElementById("menu-panel");
+  if (!panel) return;
+  const safeLang = lang === "ru" ? "ru" : "en";
+  const tab = MENU_CATALOG.find(function (t) { return t.id === activeMenuTabId; }) || MENU_CATALOG[0];
+
+  panel.setAttribute("aria-labelledby", "menu-tab-" + tab.id);
+  panel.innerHTML = "";
+
+  const grid = document.createElement("div");
+  grid.className = "menu-subgroups";
+
+  tab.groups.forEach(function (group) {
+    const card = document.createElement("div");
+    card.className = "menu-group-card";
+
+    const head = document.createElement("div");
+    head.className = "menu-group-head";
+
+    const title = document.createElement("h3");
+    title.textContent = group.title[safeLang];
+
+    const badge = document.createElement("span");
+    badge.className = "menu-group-badge";
+    badge.textContent = group.badge[safeLang];
+
+    head.appendChild(title);
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    const list = document.createElement("ul");
+    list.className = "menu-items-list";
+
+    group.items.forEach(function (item) {
+      const li = document.createElement("li");
+      li.className = "menu-item-row";
+
+      const textWrap = document.createElement("div");
+      textWrap.className = "menu-item-text";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "menu-item-name";
+      nameEl.textContent = item[safeLang];
+      textWrap.appendChild(nameEl);
+
+      if (item.desc) {
+        const descEl = document.createElement("span");
+        descEl.className = "menu-item-desc";
+        descEl.textContent = item.desc[safeLang];
+        textWrap.appendChild(descEl);
+      }
+
+      li.appendChild(textWrap);
+
+      if (item.weight) {
+        const weightEl = document.createElement("span");
+        weightEl.className = "menu-item-weight";
+        weightEl.textContent = item.weight[safeLang];
+        li.appendChild(weightEl);
+      }
+
+      list.appendChild(li);
+    });
+
+    card.appendChild(list);
+    grid.appendChild(card);
+  });
+
+  panel.appendChild(grid);
+}
+
 function applyLanguage(lang, syncUrl) {
   const safeLang = lang === "ru" ? "ru" : "en";
   const dict = TRANSLATIONS[safeLang];
@@ -279,6 +572,9 @@ function applyLanguage(lang, syncUrl) {
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", active ? "true" : "false");
   });
+
+  renderMenuTabs(safeLang);
+  renderMenuPanel(safeLang);
 
   if (typeof window.updateMapLanguage === "function") {
     window.updateMapLanguage(safeLang);
